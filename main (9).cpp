@@ -1,0 +1,133 @@
+//Dependencies//
+
+#include <iostream>
+#include <cstdint>
+#include <cstdlib>
+#include <ctime>
+
+//End//
+
+//Variables//
+
+uint8_t currentRoom = 0;
+
+
+struct Rooms {
+	uint16_t flags;
+};
+
+struct Rooms room[64];
+
+//End//
+
+//Functions//
+
+void bitOn(uint8_t bit, uint8_t roomNum) {
+	room[roomNum].flags  |= (1U << bit);
+}
+
+void draw() {
+	//stdcout
+}
+
+void initRand() {
+	srand(static_cast<unsigned int>(time(nullptr)));
+}
+
+void generate() {
+    
+    uint8_t min = 0;
+    uint8_t max = 0;
+    uint8_t randomNum = 0;
+
+	for (int i = 0; i < 64; i++) {
+
+		//First 2//
+
+		min = 1;
+		max = 3;
+		randomNum = min + (rand() % (max - min + 1));
+		uint8_t carry = randomNum & 0x3;
+        
+		room[i].flags |= (carry << 0);
+
+		//Next 4//
+
+		min = 1;
+		max = 4;
+		randomNum = min + (rand() % (max - min + 1));
+		carry = randomNum & 0x0F;
+        
+		room[i].flags |= (carry << 2);
+
+		//Next 1//
+
+		min = 1;
+		max = 100;
+		randomNum = min + (rand() % (max - min + 1));
+		if(randomNum > 80) {
+			bitOn(15-9, i);
+		}
+
+		//Next 3//
+
+		min = 1;
+		max = 7;
+		randomNum = min + (rand() % (max - min + 1));
+		
+        carry = randomNum & 0x007;
+        
+		room[i].flags |= (carry << 7);
+
+		//Last 6//
+
+		min = 0;
+		max = 63;
+		randomNum = min + (rand() % (max - min + 1));
+
+		carry = i & 0x3F;
+
+		room[i].flags |= (carry << 10);
+
+	}
+	//End Binary//
+}
+
+void displayBinary(uint8_t id){
+    for (int i = 15; i >= 0; --i) {
+		std::cout << ((room[id].flags >> i) & 1);
+	}
+}
+
+void roomRead() {
+    
+}
+
+void roomCreate(uint8_t id) {
+    uint8_t min = 0;
+    uint8_t max = 0;
+    uint8_t randomNum = 0;
+    
+    if(id < 1){
+        min = 1;
+		max = 63;
+		randomNum = min + (rand() % (max - min + 1));
+		currentRoom = randomNum;
+		
+    } else{
+        currentRoom = id;
+        
+    }
+    
+    generate();
+    
+}
+
+//End////
+
+int main()
+{
+	initRand();
+	roomCreate(0);
+	displayBinary(1);
+}
