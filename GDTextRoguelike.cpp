@@ -1,6 +1,6 @@
 //_ unique possible rooms, _ unique possible labyriths, only _ labyrinths can be generated currently.//
 //_ bytes of static mem.//
-//0 bytes heap allocation.//
+//_ bytes heap allocation.//
 // ^^ Calculations excluding Dependencies.//
 
 //!!!WIP!!!//
@@ -93,7 +93,6 @@
 //22: Broken Shortsword
 //23: Arm (100hp) (0hp severed)
 //24: Leg (100hp) (0hp severed)
-//25: Head (100hp) (0hp severed)
 //25: Hand (100hp) (0hp severed)
 //26: Heart (100hp) (0hp severed)
 //27: Right Lung (100hp) (0hp severed)
@@ -102,6 +101,7 @@
 //30: Brain (100hp) (0hp severed)
 //31: Right Eye (100hp) (0hp severed)
 //32: Left Eye (100hp) (0hp severed)
+//33: Head (100hp) (0hp severed)
 
 
 //End//
@@ -174,6 +174,7 @@ void generate() {
 	for (int i = 0; i < 64; i++) {
 	    
 	    room[i].flags = 0;
+	    room[i].variation = 0;
 
 		//First 2//
 
