@@ -1,66 +1,286 @@
-/******************************************************************************
+//_ unique possible rooms, _ unique possible labyriths, only _ labyrinths can be generated currently.//
+//_ bytes of static mem.//
+//0 bytes heap allocation.//
+// ^^ Calculations excluding Dependencies.//
 
-Welcome to GDB Online.
-GDB online is an online compiler and debugger tool for C, C++, Python, Java, PHP, Ruby, Perl,
-C#, OCaml, VB, Swift, Pascal, Fortran, Haskell, Objective-C, Assembly, HTML, CSS, JS, SQLite, Prolog.
-Code, Compile, Run and Debug online from anywhere in world.
+//!!!WIP!!!//
 
-*******************************************************************************/
+//Enemy Types//
+
+//Poltergeist: 
+//Lacks a corporeal form, must be killed with silver.
+
+//Headless Man:
+//Decapitated, can only be killed via damage to the heart.
+
+//Dessicated Corpse:
+//Blind and lacking all organs other than the brain. Very deadly in close quarters.
+
+//Crazed Man:
+//A man who cannot distinguish between friend or foe. 
+
+//Ghoul: 
+//Lanky, non-muscular humanoid with a mouth crowded full of teeth and a mind lacking of thought.
+
+//Manic Surgeon:
+//A crazed surgeon who can never have too many organs.
+
+//(character from player character's backstory)
+//A grotesque copy of someone who once was.
+
+//Starving Man:
+//A man who's gone without food for days. Flesh sounds as good a meal as any.
+
+
+
+
+//End//
+
+//Room Types//
+
+//0: Starting Room
+//1: Dungeon
+//2: Armory
+//3: Pantry
+//4: Dormitory
+//5: Hole in floor
+//6: Hanging man
+//7: Random man being eaten in corner
+//8: Boss room
+//9: Pit shaft while raining
+//10: Crazed man
+//11: Empty room with single glass of wine in center
+//12: Room that loops every time you try to leave unless you drop an item
+//13: Fortune teller that poisons you
+//14: Room with mirror on wall
+//15: Mass grave
+//16: Staircase into lower level
+//17: Rope hanging down pit shaft; no rain
+//18: Room that instantly collapses if entered
+//19: Barracks
+//20: Blood dripping from ceiling with no explanation
+//21: Someone the character knew in life
+//22: Free selection from list of items
+//23: Manic surgeon
+//24: Room that reshuffles the floor.
+//25: Good ending staircase.
+
+//End
+
+//Item List//
+
+//1: Bloody Rag
+//2: Stone
+//3: Rusted Shortsword
+//4: Bloody Glass Shard
+//5: Molded Bread
+//6: Stale Ale
+//7: Rope
+//8: Steel Longsword
+//9: Worn Mace
+//10: Hatchet
+//11: Glass of Wine
+//12: Rondel Dagger
+//13: Spine
+//14: Empty Tankard
+//15: Silver Ring
+//16: Faded Book
+//17: Smiling Buddha
+//18: Frowning Buddha
+//19: Sharp Stick
+//20: Silver Coin
+//21: Gold Coin
+//22: Broken Shortsword
+//23: Arm (100hp) (0hp severed)
+//24: Leg (100hp) (0hp severed)
+//25: Head (100hp) (0hp severed)
+//25: Hand (100hp) (0hp severed)
+//26: Heart (100hp) (0hp severed)
+//27: Right Lung (100hp) (0hp severed)
+//28: Left Lung (100hp) (0hp severed)
+//29: Stomach (100hp) (0hp severed)
+//30: Brain (100hp) (0hp severed)
+//31: Right Eye (100hp) (0hp severed)
+//32: Left Eye (100hp) (0hp severed)
+
+
+//End//
+
+
+//END DESC//
+
 //Dependencies//
 
 #include <iostream>
+#include <cstdint>
+#include <cstdlib>
+#include <ctime>
+#include <list>
+#include <string>
 
 //End//
 
 //Variables//
 
-Struct Rooms{
-    uint16_t flags;
-}
+uint8_t currentRoom = 0;
 
-#define bitZeroOn (1U >> 0)
-#define bitOneOn (1U >> 1)
-#define bitTwoOn (1U >> 2)
-#define bitThreeOn (1U >> 3)
-#define bitFourOn (1U >> 4)
-#define bitFiveOn (1U >> 5)
-#define bitSixOn (1U >> 6)
-#define bitSevenOn (1U >> 7)
-#define bitEightOn (1U >> 8)
-#define bitNineOn (1U >> 9)
-#define bitTenOn (1U >> 10)
-#define bitElevenOn (1U >> 11)
-#define bitTwelveOn (1U >> 12)
-#define bitThirteenOn (1U >> 13)
-#define bitFourteenOn (1U >> 14)
-#define bitFifteenOn (1U >> 15)
 
+struct Rooms {
+	uint16_t flags;
+	//0,1 : 
+	//2,3 : First Hallway Orientation
+	//4,5 : Second Hallway Orientation
+	//6 : Enemy Flag
+	//7,8,9 : Enemy Type
+	//10,11,12,13,14,15 : Location Flag
+	
+	uint8_t variation;
+	//0,1,2,3,4 : Single Char state machine.
+	//5,6,7 : TBD
+};
+
+struct Character {
+	std::list<std::string> inventory = {"Bloody Rag", "Stone"};
+	
+	uint8_t stats;
+	
+	uint8_t traits;
+};
+
+struct Rooms room[64];
 
 //End//
 
 //Functions//
 
-void draw(){
-    std::cout << ;
+void bitOn(uint8_t bit, uint8_t roomNum) {
+	room[roomNum].flags  |= (1U << bit);
 }
 
-void generate(){
+void draw() {
+	//stdcout
+}
+
+void initRand() {
+	srand(static_cast<unsigned int>(time(nullptr)));
+}
+
+void generate() {
+    
+    uint8_t min = 0;
+    uint8_t max = 0;
+    uint8_t randomNum = 0;
+
+	for (int i = 0; i < 64; i++) {
+	    
+	    room[i].flags = 0;
+
+		//First 2//
+
+		min = 0;
+		max = 3;
+		randomNum = min + (rand() % (max - min + 1));
+		uint8_t carry = randomNum & 0x3;
+        
+		room[i].flags |= (carry << 0);
+
+		//First 2//
+
+		min = 0;
+		max = 3;
+		randomNum = min + (rand() % (max - min + 1));
+		carry = randomNum & 0x3;
+        
+		room[i].flags |= (carry << 2);
+		
+		//First 2//
+
+		min = 0;
+		max = 3;
+		randomNum = min + (rand() % (max - min + 1));
+		carry = randomNum & 0x3;
+        
+		room[i].flags |= (carry << 4);
+
+		//Next 1//
+
+		min = 1;
+		max = 100;
+		randomNum = min + (rand() % (max - min + 1));
+		if(randomNum > 80) {
+			bitOn(15-9, i);
+		}
+
+		//Next 3//
+
+		min = 0;
+		max = 7;
+		randomNum = min + (rand() % (max - min + 1));
+		
+        carry = randomNum & 0x007;
+        
+		room[i].flags |= (carry << 7);
+
+		//Last 6//
+
+		carry = i & 0x3F;
+
+		room[i].flags |= (carry << 10);
+        
+        //Room variation
+        
+        min = 0;
+		max = 25;
+		randomNum = min + (rand() % (max - min + 1));
+        
+        carry = randomNum & 0x1F;
+        
+        room[i].variation |= (carry << 0);
+	}
+	//End Generation//
+}
+
+void displayBinary(uint8_t id){
+    for (int i = 15; i >= 0; --i) {
+		std::cout << ((room[id].flags >> i) & 1);
+	}
+	
+	std::cout << '\n';
+	
+	for (int i = 7; i >= 0; --i) {
+		std::cout << ((room[id].variation >> i) & 1);
+	}
+}
+
+void roomRead() {
     
 }
 
-void roomRead(){
+void roomCreate(uint8_t id) {
+    uint8_t min = 0;
+    uint8_t max = 0;
+    uint8_t randomNum = 0;
+    
+    if(id < 1){
+        min = 1;
+		max = 63;
+		randomNum = min + (rand() % (max - min + 1));
+		currentRoom = randomNum;
+		
+    } else{
+        currentRoom = id;
+        
+    }
+    
+    generate();
     
 }
-
-void roomCreate(uint16_t){
-    
-}
-
-
 
 //End////
 
 int main()
 {
-    
+	initRand();
+	roomCreate(0);
+	displayBinary(1);
 }
