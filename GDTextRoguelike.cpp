@@ -7,6 +7,31 @@
 
 //Enemy Types//
 
+//Poltergeist: 
+//Lacks a corporeal form, must be killed with silver.
+
+//Headless Man:
+//Decapitated, can only be killed via damage to the heart.
+
+//Dessicated Corpse:
+//Blind and lacking all organs other than the brain. Very deadly in close quarters.
+
+//Crazed Man:
+//A man who cannot distinguish between friend or foe. 
+
+//Ghoul: 
+//Lanky, non-muscular humanoid with a mouth crowded full of teeth and a mind lacking of thought.
+
+//Manic Surgeon:
+//A crazed surgeon who can never have too many organs.
+
+//(character from player character's backstory)
+//A grotesque copy of someone who once was.
+
+//Starving Man:
+//A man who's gone without food for days. Flesh sounds as good a meal as any.
+
+
 
 
 //End//
@@ -53,7 +78,31 @@
 //7: Rope
 //8: Steel Longsword
 //9: Worn Mace
-//10: 
+//10: Hatchet
+//11: Glass of Wine
+//12: Rondel Dagger
+//13: Spine
+//14: Empty Tankard
+//15: Silver Ring
+//16: Faded Book
+//17: Smiling Buddha
+//18: Frowning Buddha
+//19: Sharp Stick
+//20: Silver Coin
+//21: Gold Coin
+//22: Broken Shortsword
+//23: Arm (100hp) (0hp severed)
+//24: Leg (100hp) (0hp severed)
+//25: Head (100hp) (0hp severed)
+//25: Hand (100hp) (0hp severed)
+//26: Heart (100hp) (0hp severed)
+//27: Right Lung (100hp) (0hp severed)
+//28: Left Lung (100hp) (0hp severed)
+//29: Stomach (100hp) (0hp severed)
+//30: Brain (100hp) (0hp severed)
+//31: Right Eye (100hp) (0hp severed)
+//32: Left Eye (100hp) (0hp severed)
+
 
 //End//
 
@@ -66,6 +115,8 @@
 #include <cstdint>
 #include <cstdlib>
 #include <ctime>
+#include <list>
+#include <string>
 
 //End//
 
@@ -89,7 +140,7 @@ struct Rooms {
 };
 
 struct Character {
-	list<string> inventory = {"Bloody Rag, Stone"};
+	std::list<std::string> inventory = {"Bloody Rag", "Stone"};
 	
 	uint8_t stats;
 	
