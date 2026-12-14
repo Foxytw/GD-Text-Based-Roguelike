@@ -12,8 +12,8 @@
 //                                                                                  ▀▀▀▀▀                                                                             //
 //====================================================================================================================================================================//
 
-  //==================//
- //Jakson Meek - 2026//
+//==================//
+//Jakson Meek - 2026//
 //==================//
 
 //_ unique possible rooms, _ unique possible labyriths, only _ labyrinths can be generated currently.//
@@ -25,7 +25,7 @@
 
 //Enemy Types//
 
-//Poltergeist: 
+//Poltergeist:
 //Lacks a corporeal form, must be killed with silver.
 
 //Headless Man:
@@ -35,9 +35,9 @@
 //Blind and lacking all organs other than the brain. Very deadly in close quarters.
 
 //Crazed Man:
-//A man who cannot distinguish between friend or foe. 
+//A man who cannot distinguish between friend or foe.
 
-//Ghoul: 
+//Ghoul:
 //Lanky, non-muscular humanoid with a mouth crowded full of teeth and a mind lacking of thought.
 
 //Manic Surgeon:
@@ -145,13 +145,13 @@ uint8_t currentRoom = 0;
 
 struct Rooms {
 	uint16_t flags;
-	//0,1 : 
+	//0,1 :
 	//2,3 : First Hallway Orientation
 	//4,5 : Second Hallway Orientation
 	//6 : Enemy Flag
 	//7,8,9 : Enemy Type
 	//10,11,12,13,14,15 : Location Flag
-	
+
 	uint8_t variation;
 	//0,1,2,3,4 : Single Char state machine.
 	//5,6,7 : TBD
@@ -159,9 +159,9 @@ struct Rooms {
 
 struct Character {
 	std::list<std::string> inventory = {"Bloody Rag", "Stone"};
-	
+
 	uint8_t stats;
-	
+
 	uint8_t traits;
 };
 
@@ -171,104 +171,115 @@ struct Rooms room[64];
 
 //Functions//
 
+std::string toLowerCase(std::string &str) {
+	for (char &c : str) {
+		if (c >= 'A' && c <= 'Z') {
+			c += 32;
+		}
+	}
+	return str;
+}
+
+
 void draw(std::string text) {
 	std::cout << text;
 }
 
-std::string pollInput(){
-    std::string string;
-    std::cin >> string;
-    return string;
-    
+std::string pollInput() {
+	std::string string;
+	std::cin >> string;
+	return toLowerCase(string);
+
 }
 
-void describe(){
-    
+void describe() {
+
 }
 
-void turn(){
-    
+void turn() {
+
 }
 
-void go(){
-    
+void go() {
+
 }
 
-void swing(){
-    
+void swing() {
+
 }
 
-void observe(){
-    
+void observe() {
+
 }
 
-void use(){
-    
+void use() {
+
 }
 
-void read(){
-    
+void read() {
+
 }
 
-void end(){
-    
+void end() {
+
 }
 
-void inv(){
-    
+void inv() {
+
 }
 
-void grab(){
-    
+void grab() {
+
 }
 
-void skip(){
-    
+void skip() {
+
 }
 
-void help(){
-    std::cout << "\nCommands: describe, turn, go, swing, observe, use, read, end, inv, grab, skip, and help \n";
+void help() {
+	std::cout << "\nCommands: describe, turn, go, swing, observe, use, read, end, inv, grab, skip, and help \n";
 }
 
-void commandInput(){
-    std::cout << "\n";
-    
-    std::string check;
-    std::cin >> check;
-    
-    if(check == "describe"){
-        describe();
-    } else if(check == "turn"){
-        turn();
-    }else if(check == "go"){
-        go();
-    }else if(check == "swing"){
-        swing();
-    }else if(check == "observe"){
-        observe();
-        commandInput();
-    }else if(check == "use"){
-        use();
-    }else if(check == "read"){
-        read();
-        commandInput();
-    }else if(check == "end"){
-        end();
-    }else if(check == "inv"){
-        inv();
-        commandInput();
-    }else if(check == "grab"){
-        grab();
-    }else if(check == "help"){
-        help();
-        commandInput();
-    }else if(check == "skip"){
-        skip();
-    }else {
-        draw("Command not recognized. Try again or type help for a list of commands. \n");
-        commandInput();
-    }
-    
+void commandInput() {
+	std::cout << "\n";
+
+	std::string check;
+	std::cin >> check;
+	check = toLowerCase(check);
+
+	if(check == "describe") {
+		describe();
+	} else if(check == "turn") {
+		turn();
+	} else if(check == "go") {
+		go();
+	} else if(check == "swing") {
+		swing();
+	} else if(check == "observe") {
+		observe();
+		commandInput();
+	} else if(check == "use") {
+		use();
+	} else if(check == "read") {
+		read();
+		commandInput();
+	} else if(check == "end") {
+		end();
+	} else if(check == "inv") {
+		inv();
+		commandInput();
+	} else if(check == "grab") {
+		grab();
+	} else if(check == "help") {
+		help();
+		commandInput();
+	} else if(check == "skip") {
+		skip();
+	} else {
+		draw("Command not recognized. Try again or type help for a list of commands. \n");
+		commandInput();
+	}
+
 }
 
 void bitOn(uint8_t bit, uint8_t roomNum) {
@@ -280,15 +291,15 @@ void initRand() {
 }
 
 void generate() {
-    
-    uint8_t min = 0;
-    uint8_t max = 0;
-    uint8_t randomNum = 0;
+
+	uint8_t min = 0;
+	uint8_t max = 0;
+	uint8_t randomNum = 0;
 
 	for (int i = 0; i < 64; i++) {
-	    
-	    room[i].flags = 0;
-	    room[i].variation = 0;
+
+		room[i].flags = 0;
+		room[i].variation = 0;
 
 		//First 2//
 
@@ -296,7 +307,7 @@ void generate() {
 		max = 3;
 		randomNum = min + (rand() % (max - min + 1));
 		uint8_t carry = randomNum & 0x3;
-        
+
 		room[i].flags |= (carry << 0);
 
 		//First 2//
@@ -305,16 +316,16 @@ void generate() {
 		max = 3;
 		randomNum = min + (rand() % (max - min + 1));
 		carry = randomNum & 0x3;
-        
+
 		room[i].flags |= (carry << 2);
-		
+
 		//First 2//
 
 		min = 0;
 		max = 3;
 		randomNum = min + (rand() % (max - min + 1));
 		carry = randomNum & 0x3;
-        
+
 		room[i].flags |= (carry << 4);
 
 		//Next 1//
@@ -331,9 +342,9 @@ void generate() {
 		min = 0;
 		max = 7;
 		randomNum = min + (rand() % (max - min + 1));
-		
-        carry = randomNum & 0x007;
-        
+
+		carry = randomNum & 0x007;
+
 		room[i].flags |= (carry << 7);
 
 		//Last 6//
@@ -341,54 +352,54 @@ void generate() {
 		carry = i & 0x3F;
 
 		room[i].flags |= (carry << 10);
-        
-        //Room variation
-        
-        min = 0;
+
+		//Room variation
+
+		min = 0;
 		max = 25;
 		randomNum = min + (rand() % (max - min + 1));
-        
-        carry = randomNum & 0x1F;
-        
-        room[i].variation |= (carry << 0);
+
+		carry = randomNum & 0x1F;
+
+		room[i].variation |= (carry << 0);
 	}
 	//End Generation//
 }
 
-void displayBinary(uint8_t id){
-    for (int i = 15; i >= 0; --i) {
+void displayBinary(uint8_t id) {
+	for (int i = 15; i >= 0; --i) {
 		std::cout << ((room[id].flags >> i) & 1);
 	}
-	
+
 	std::cout << '\n';
-	
+
 	for (int i = 7; i >= 0; --i) {
 		std::cout << ((room[id].variation >> i) & 1);
 	}
 }
 
 void roomRead() {
-    
+
 }
 
 void roomCreate(uint8_t id) {
-    uint8_t min = 0;
-    uint8_t max = 0;
-    uint8_t randomNum = 0;
-    
-    if(id < 1){
-        min = 1;
+	uint8_t min = 0;
+	uint8_t max = 0;
+	uint8_t randomNum = 0;
+
+	if(id < 1) {
+		min = 1;
 		max = 63;
 		randomNum = min + (rand() % (max - min + 1));
 		currentRoom = randomNum;
-		
-    } else{
-        currentRoom = id;
-        
-    }
-    
-    generate();
-    
+
+	} else {
+		currentRoom = id;
+
+	}
+
+	generate();
+
 }
 
 //End////
