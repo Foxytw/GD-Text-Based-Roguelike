@@ -171,6 +171,10 @@ struct Rooms room[64];
 
 //Functions//
 
+void draw(std::string text) {
+	std::cout << text;
+}
+
 std::string pollInput(){
     std::string string;
     std::cin >> string;
@@ -178,16 +182,97 @@ std::string pollInput(){
     
 }
 
+void describe(){
+    
+}
+
+void turn(){
+    
+}
+
+void go(){
+    
+}
+
+void swing(){
+    
+}
+
+void observe(){
+    
+}
+
+void use(){
+    
+}
+
+void read(){
+    
+}
+
+void end(){
+    
+}
+
+void inv(){
+    
+}
+
+void grab(){
+    
+}
+
+void skip(){
+    
+}
+
+void help(){
+    std::cout << "\nCommands: describe, turn, go, swing, observe, use, read, end, inv, grab, skip, and help \n";
+}
+
 void commandInput(){
+    std::cout << "\n";
+    
+    std::string check;
+    std::cin >> check;
+    
+    if(check == "describe"){
+        describe();
+    } else if(check == "turn"){
+        turn();
+    }else if(check == "go"){
+        go();
+    }else if(check == "swing"){
+        swing();
+    }else if(check == "observe"){
+        observe();
+        commandInput();
+    }else if(check == "use"){
+        use();
+    }else if(check == "read"){
+        read();
+        commandInput();
+    }else if(check == "end"){
+        end();
+    }else if(check == "inv"){
+        inv();
+        commandInput();
+    }else if(check == "grab"){
+        grab();
+    }else if(check == "help"){
+        help();
+        commandInput();
+    }else if(check == "skip"){
+        skip();
+    }else {
+        draw("Command not recognized. Try again or type help for a list of commands. \n");
+        commandInput();
+    }
     
 }
 
 void bitOn(uint8_t bit, uint8_t roomNum) {
 	room[roomNum].flags  |= (1U << bit);
-}
-
-void draw() {
-	//stdcout
 }
 
 void initRand() {
@@ -313,5 +398,6 @@ int main()
 	initRand();
 	roomCreate(0);
 	displayBinary(1);
-	std::cout << "\n" <<pollInput();
+	commandInput();
+
 }
