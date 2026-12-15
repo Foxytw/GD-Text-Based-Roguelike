@@ -171,6 +171,10 @@ struct Character {
 
 std::list<std::string> itemList = {"Bloody Rag", "Stone", "Rusted Shortsword", "Bloody Glass Shard", "Molded Bread", "Stale Ale", "Rope". "Steel Longsword", "Worn Mace", "Hatchet", "Glass of Wine", "Rondel Dagger", "Spine", "Empty Tankard", "Silver Ring", "Faded Book", "Smiling Buddha", "Frowning Buddha", "Sharp Stick", "Silver Coin", "Gold Coin", "Broken Shortsword", "Arm", "Leg", "Hand", "Heart", "Right Lung", "Left Lung", "Stomach", "Brain", "Right Eye", "Left Eye", "Head"};
 
+std::list<std::string> enemyList = {"Poltergeist", "Headless Man", "Dessicated Corpse", "Crazed Man", "Ghoul", "Manic Surgeon", "BackChar", "Starving Man"};
+
+std::list<std::string> roomList = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25"};
+
 struct Rooms room[64];
 
 //End//
@@ -461,6 +465,7 @@ void roomCreate(uint8_t id) {
 	generate();
 
 }
+
 
 //End////
 
