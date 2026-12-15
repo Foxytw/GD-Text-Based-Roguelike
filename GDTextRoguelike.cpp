@@ -169,6 +169,8 @@ struct Character {
 	uint8_t traits;
 };
 
+std::list<std::string> itemList = {"Bloody Rag", "Stone", "Rusted Shortsword", "Bloody Glass Shard", "Molded Bread", "Stale Ale", "Rope". "Steel Longsword", "Worn Mace", "Hatchet", "Glass of Wine", "Rondel Dagger", "Spine", "Empty Tankard", "Silver Ring", "Faded Book", "Smiling Buddha", "Frowning Buddha", "Sharp Stick", "Silver Coin", "Gold Coin", "Broken Shortsword", "Arm", "Leg", "Hand", "Heart", "Right Lung", "Left Lung", "Stomach", "Brain", "Right Eye", "Left Eye", "Head"};
+
 struct Rooms room[64];
 
 //End//
@@ -191,6 +193,7 @@ std::string toLowerCase(std::string &str) {
 	}
 	return str;
 }
+
 
 //Simplified print command.
 void draw(std::string text) {
