@@ -1,13 +1,31 @@
+//====================================================================================================================================================================//
+//                                                                                                                                                                    //
+//  ▀▄▄▄▀▀▀▄▄▄▄▄    ▀▄▄▄▄▄▄▄▀     ▀▄▄▄▄▄▄▄▀     ▄▀▀█▀▀█▀▄▄     ▄▀▀█▀▀█▀▄▄     ▀▄▄▄▄▄▄▄▀     ▀▄▄▄ ▄▄▄▀     ▄▀▀█▀▀█▀▄▄     ▀▄▄▄▄▄▄▄▀     ▀▄▄▄▀▀▀▄▄▄▄▄    ▄▀▀█▀▀█▀▄▄     //
+// ██▓██    █▀▓▀▌  ██▓██▀██▓██   ██▓██▀██▓██   █ ░▒█  ▒█▓█░   █ ░▒█  ▒█▓█░   ██▓██▀██▓██   ██▓██ ██▓██   █ ░▒█  ▒█▓█░   ██▓██▀██▓██   ██▓██    █▀▓▀▌  █ ░▒█  ▒█▓█░    //
+//█▓▒▓       ▀▀▀  █▓▒▓     ▓▒▓█ █▓▒▓     ▓▒▓█ █▒░▒░░  ▀░▀▀▀  █▒░▒░   ░▓▀▀▀  █▓▒▓     ▓▒▓█ █▓▒▓     ▓▒▓█ █▒░▒░   ░▓▀▀▀  █▓▒▓     ▓▒▓█ █▓▒▓       ▀▀▀  █▒░▒░   ░▓▀▀▀    //
+//█▒░▒▓           █▒░▒▓   ▓▒░▒█ █▒░▒▓   ▓▒░▒█   ▀▀▀▀▀▄▄▄▄▄   █▒▓▒█▀■▀▀▀     █▒░▒▓   ▓▒░▒█ █▒░▒▓   ▓▒░▒█ █▒▓▒█▀■▀▀▀     █▒░▒▓   ▓▒░▒█ █▒░▒▓           █▒▓▒█▀■▀▀▀       //
+//█░ ░▓    █░██▄  █░ ░▓   ▓░ ░█ █░ ░▓   ▓░ ░█  ▄▄▄▄▄  ▐░▓█▓█ █▓█▓░    ▄▄■▄  █░ ░▓   ▓░ ░█ █░ ░▓   ▓░ ░█ █▓█▓░    ▄▄■▄  █░ ░▓   ▓░ ░█ █░ ░▓    █░██▄  █▓█▓░    ▄▄■▄    //
+// █ ░▒ ▄▄░░▒░▓■   █ ░▒ ▄ ▒░ █  ██ ░░   ░░ ██ ▐▓▒░░▒▄ ▄▒░ █▀  █ ░▒▄ ▄▒░░▒▓▌  █ ░▒ ▄ ▒░ ██  █ ░▒▄ ▄▒░ █   █ ░▒▄ ▄▒░░▒▓▌ ██ ░░   ░░ ██  █ ░▒ ▄▄░░▒░▓■   █ ░▒▄ ▄▒░░▒▓▌   //
+//   ▀▀▀■▀▀▀▀▀      ▀▄▄▄■▄▄▄▀   ▄▄▀▄▄   ▄▄▀▄▄   ▀▀▀▀▄▄▄▄▀       ▀▄▄▄▄▀▀▀▀     ▀▄▄▄■▄■░█░█   ▀▄▄▄▄▄▄▄▀      ▀▄▄▄▄▀▀▀▀   ▄▄▀▄▄   ▄▄▀▄▄    ▀▀▀■▀▀▀▀▀       ▀▄▄▄▄▀▀▀▀     //
+//                                                                                  █▒█▒█                                                                             //
+//                                                                                  █▓▄▓█                                                                             //
+//                                                                                  ▀▀▀▀▀                                                                             //
+//====================================================================================================================================================================//
+
+//==================//
+//Jakson Meek - 2026//
+//==================//
+
 //_ unique possible rooms, _ unique possible labyriths, only _ labyrinths can be generated currently.//
 //_ bytes of static mem.//
-//0 bytes heap allocation.//
+//_ bytes heap allocation.//
 // ^^ Calculations excluding Dependencies.//
 
 //!!!WIP!!!//
 
 //Enemy Types//
 
-//Poltergeist: 
+//Poltergeist:
 //Lacks a corporeal form, must be killed with silver.
 
 //Headless Man:
@@ -17,9 +35,9 @@
 //Blind and lacking all organs other than the brain. Very deadly in close quarters.
 
 //Crazed Man:
-//A man who cannot distinguish between friend or foe. 
+//A man who cannot distinguish between friend or foe.
 
-//Ghoul: 
+//Ghoul:
 //Lanky, non-muscular humanoid with a mouth crowded full of teeth and a mind lacking of thought.
 
 //Manic Surgeon:
@@ -93,7 +111,6 @@
 //22: Broken Shortsword
 //23: Arm (100hp) (0hp severed)
 //24: Leg (100hp) (0hp severed)
-//25: Head (100hp) (0hp severed)
 //25: Hand (100hp) (0hp severed)
 //26: Heart (100hp) (0hp severed)
 //27: Right Lung (100hp) (0hp severed)
@@ -102,6 +119,7 @@
 //30: Brain (100hp) (0hp severed)
 //31: Right Eye (100hp) (0hp severed)
 //32: Left Eye (100hp) (0hp severed)
+//33: Head (100hp) (0hp severed)
 
 
 //End//
@@ -123,29 +141,41 @@
 //Variables//
 
 uint8_t currentRoom = 0;
+uint32_t Turn = 0;
 
 
+//Room struct.
 struct Rooms {
 	uint16_t flags;
-	//0,1 : 
+	//0,1 :
 	//2,3 : First Hallway Orientation
 	//4,5 : Second Hallway Orientation
 	//6 : Enemy Flag
 	//7,8,9 : Enemy Type
 	//10,11,12,13,14,15 : Location Flag
-	
+
 	uint8_t variation;
 	//0,1,2,3,4 : Single Char state machine.
 	//5,6,7 : TBD
+	
+	std::list<std::string> contents = {};
 };
 
+
+//Character struct.
 struct Character {
 	std::list<std::string> inventory = {"Bloody Rag", "Stone"};
-	
+
 	uint8_t stats;
-	
+
 	uint8_t traits;
 };
+
+std::list<std::string> itemList = {"Bloody Rag", "Stone", "Rusted Shortsword", "Bloody Glass Shard", "Molded Bread", "Stale Ale", "Rope". "Steel Longsword", "Worn Mace", "Hatchet", "Glass of Wine", "Rondel Dagger", "Spine", "Empty Tankard", "Silver Ring", "Faded Book", "Smiling Buddha", "Frowning Buddha", "Sharp Stick", "Silver Coin", "Gold Coin", "Broken Shortsword", "Arm", "Leg", "Hand", "Heart", "Right Lung", "Left Lung", "Stomach", "Brain", "Right Eye", "Left Eye", "Head"};
+
+std::list<std::string> enemyList = {"Poltergeist", "Headless Man", "Dessicated Corpse", "Crazed Man", "Ghoul", "Manic Surgeon", "BackChar", "Starving Man"};
+
+std::list<std::string> roomList = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25"};
 
 struct Rooms room[64];
 
@@ -153,27 +183,183 @@ struct Rooms room[64];
 
 //Functions//
 
+
+//Advance turn.
+void nextTurn(){
+    Turn+=1;
+}
+
+
+//Convert string to lowercase string.
+std::string toLowerCase(std::string &str) {
+	for (char &c : str) {
+		if (c >= 'A' && c <= 'Z') {
+			c += 32;
+		}
+	}
+	return str;
+}
+
+
+//Simplified print command.
+void draw(std::string text) {
+	std::cout << text;
+}
+
+
+//Non specified prompt input.
+std::string pollInput() {
+	std::string string;
+	std::cin >> string;
+	return toLowerCase(string);
+
+}
+
+
+//Describe something.
+void describe() {
+
+}
+
+
+//Turn a specific way.
+void turn() {
+
+}
+
+
+//Use a turn to go somewhere.
+void go() {
+    nextTurn();
+    
+}
+
+
+//Use a turn to swing an object at something.
+void swing() {
+    nextTurn();
+    
+}
+
+
+//Use a turn to observe the behavior of something.
+void observe() {
+    nextTurn();
+
+}
+
+
+//Use a turn to use an object.
+void use() {
+    nextTurn();
+
+}
+
+
+//Read and display a text from somewhere in the world.
+void read() {
+
+}
+
+
+//End the game.
+void end() {
+
+}
+
+
+//Display your inventory.
+void inv() {
+
+}
+
+
+//Use a turn to grab an object.
+void grab() {
+
+}
+
+
+//Skip a turn.
+void skip() {
+    nextTurn();
+
+}
+
+
+//Display a list of commands.
+void help() {
+	std::cout << "\nCommands: describe, turn, go, swing, observe, use, read, end, inv, grab, skip, and help \n";
+}
+
+
+//Prompt input.
+void commandInput() {
+	std::cout << "\n";
+
+	std::string check;
+	std::cin >> check;
+	check = toLowerCase(check);
+
+	if(check == "describe") {
+		describe();
+	} else if(check == "turn") {
+		turn();
+	} else if(check == "go") {
+		go();
+	} else if(check == "swing") {
+		swing();
+	} else if(check == "observe") {
+		observe();
+		commandInput();
+	} else if(check == "use") {
+		use();
+	} else if(check == "read") {
+		read();
+		commandInput();
+	} else if(check == "end") {
+		end();
+	} else if(check == "inv") {
+		inv();
+		commandInput();
+	} else if(check == "grab") {
+		grab();
+	} else if(check == "help") {
+		help();
+		commandInput();
+	} else if(check == "skip") {
+		skip();
+	} else {
+		draw("Command not recognized. Try again or type help for a list of commands. \n");
+		commandInput();
+	}
+
+}
+
+
+//Turn on a specific bit of a flags variable.
 void bitOn(uint8_t bit, uint8_t roomNum) {
 	room[roomNum].flags  |= (1U << bit);
 }
 
-void draw() {
-	//stdcout
-}
 
+//Initialize random number generation.
 void initRand() {
 	srand(static_cast<unsigned int>(time(nullptr)));
 }
 
+
+//Generate rooms on the current floor.
 void generate() {
-    
-    uint8_t min = 0;
-    uint8_t max = 0;
-    uint8_t randomNum = 0;
+
+	uint8_t min = 0;
+	uint8_t max = 0;
+	uint8_t randomNum = 0;
 
 	for (int i = 0; i < 64; i++) {
-	    
-	    room[i].flags = 0;
+
+		room[i].flags = 0;
+		room[i].variation = 0;
 
 		//First 2//
 
@@ -181,7 +367,7 @@ void generate() {
 		max = 3;
 		randomNum = min + (rand() % (max - min + 1));
 		uint8_t carry = randomNum & 0x3;
-        
+
 		room[i].flags |= (carry << 0);
 
 		//First 2//
@@ -190,16 +376,16 @@ void generate() {
 		max = 3;
 		randomNum = min + (rand() % (max - min + 1));
 		carry = randomNum & 0x3;
-        
+
 		room[i].flags |= (carry << 2);
-		
+
 		//First 2//
 
 		min = 0;
 		max = 3;
 		randomNum = min + (rand() % (max - min + 1));
 		carry = randomNum & 0x3;
-        
+
 		room[i].flags |= (carry << 4);
 
 		//Next 1//
@@ -216,9 +402,9 @@ void generate() {
 		min = 0;
 		max = 7;
 		randomNum = min + (rand() % (max - min + 1));
-		
-        carry = randomNum & 0x007;
-        
+
+		carry = randomNum & 0x007;
+
 		room[i].flags |= (carry << 7);
 
 		//Last 6//
@@ -226,55 +412,166 @@ void generate() {
 		carry = i & 0x3F;
 
 		room[i].flags |= (carry << 10);
-        
-        //Room variation
-        
-        min = 0;
+
+		//Room variation
+
+		min = 0;
 		max = 25;
 		randomNum = min + (rand() % (max - min + 1));
-        
-        carry = randomNum & 0x1F;
-        
-        room[i].variation |= (carry << 0);
+
+		carry = randomNum & 0x1F;
+
+		room[i].variation |= (carry << 0);
+		
 	}
 	//End Generation//
 }
 
-void displayBinary(uint8_t id){
-    for (int i = 15; i >= 0; --i) {
+
+//Display two binary flag variables.
+void displayBinary(uint8_t id) {
+	for (int i = 15; i >= 0; --i) {
 		std::cout << ((room[id].flags >> i) & 1);
+		
 	}
-	
+
 	std::cout << '\n';
-	
+
 	for (int i = 7; i >= 0; --i) {
 		std::cout << ((room[id].variation >> i) & 1);
+		
 	}
+	
 }
 
+
+//Convert room flags into what you see.
 void roomRead() {
-    
+
+    for(int i = 0; i < 64; i++){
+        std::list<std::string> buffer = {};
+        
+        if(room[i].variation > 10){
+            if(room[i].variation > 20){
+                if(room[i].variation == 25){
+                    buffer.push_back(); //room25
+                    
+                } else if(room[i].variation == 21){
+                    buffer.push_back(); //room21
+                    
+                } else if(room[i].variation == 24){
+                    buffer.push_back(); //room21
+                    
+                } else if(room[i].variation == 22){
+                    buffer.push_back(); //room22
+                    
+                } else{
+                    buffer.push_back(); //room 23
+                }
+                
+            } else if(room[i].variation > 15){
+                if(room[i].variation == 20){
+                    buffer.push_back(); //room20
+                    
+                } else if(room[i].variation == 16){
+                    buffer.push_back(); //room16
+                    
+                } else if(room[i].variation == 19){
+                    buffer.push_back(); //room19
+                    
+                } else if(room[i].variation == 17){
+                    buffer.push_back(); //room17
+                } else{
+                    buffer.push_back(); //room18
+                }
+                
+            } else if(room[i].variation < 15){
+                if(room[i].variation == 11){
+                    buffer.push_back(); //room11
+                    
+                } else if(room[i].variation == 14){
+                    buffer.push_back(); //room14
+                } else if(room[i].variation == 12){
+                    buffer.push_back(); //room12
+                } else{
+                    buffer.push_back(); //room13
+                }
+                
+            } else if(room[i].variation == 15){
+                buffer.push_back(); //room15
+                
+            }
+            
+        } else if(room[i].variation > 5){
+            if(room[i].variation == 10){
+                buffer.push_back(); //room10
+                
+            } else if(room[i].variation == 6){
+                buffer.push_back(); //room6
+                
+            } else if(room[i].variation == 9){
+                buffer.push_back(); //room9
+                
+            } else if(room[i].variation == 7){
+                buffer.push_back(); //room7
+                
+            } else{
+                buffer.push_back(); //room8
+                
+            }
+            
+        } else if(room[i].variation > 1){
+            if(room[i].variation == 2){
+                buffer.push_back(); //room2
+                
+            } else if(room[i].variation == 4){
+                buffer.push_back(); //room4
+                
+            } else if(room[i].variation == 5){
+                buffer.push_back(); //room5
+                
+            } else{
+                buffer.push_back(); //room3
+                
+            }
+            
+        } else if(room[i].variation == 0){
+            buffer.push_back(); //room0
+            
+        } else{
+            buffer.push_back("Spine", "Frowning Buddha"); //room1
+            
+        } 
+        //check flags and populate.
+        
+        room[i].contents = buffer;
+        
+    }
+
 }
 
+
+//Create a room.
 void roomCreate(uint8_t id) {
-    uint8_t min = 0;
-    uint8_t max = 0;
-    uint8_t randomNum = 0;
-    
-    if(id < 1){
-        min = 1;
+	uint8_t min = 0;
+	uint8_t max = 0;
+	uint8_t randomNum = 0;
+
+	if(id < 1) {
+		min = 1;
 		max = 63;
 		randomNum = min + (rand() % (max - min + 1));
 		currentRoom = randomNum;
-		
-    } else{
-        currentRoom = id;
-        
-    }
-    
-    generate();
-    
+
+	} else {
+		currentRoom = id;
+
+	}
+
+	generate();
+
 }
+
 
 //End////
 
@@ -283,4 +580,6 @@ int main()
 	initRand();
 	roomCreate(0);
 	displayBinary(1);
+	commandInput();
+
 }
