@@ -143,6 +143,7 @@
 uint8_t currentRoom = 0;
 
 
+//Room struct.
 struct Rooms {
 	uint16_t flags;
 	//0,1 :
@@ -157,6 +158,8 @@ struct Rooms {
 	//5,6,7 : TBD
 };
 
+
+//Character struct.
 struct Character {
 	std::list<std::string> inventory = {"Bloody Rag", "Stone"};
 
@@ -171,6 +174,8 @@ struct Rooms room[64];
 
 //Functions//
 
+
+//Convert string to lowercase string.
 std::string toLowerCase(std::string &str) {
 	for (char &c : str) {
 		if (c >= 'A' && c <= 'Z') {
@@ -180,11 +185,13 @@ std::string toLowerCase(std::string &str) {
 	return str;
 }
 
-
+//Simplified print command.
 void draw(std::string text) {
 	std::cout << text;
 }
 
+
+//Non specified prompt input.
 std::string pollInput() {
 	std::string string;
 	std::cin >> string;
@@ -192,54 +199,80 @@ std::string pollInput() {
 
 }
 
+
+//Describe something.
 void describe() {
 
 }
 
+
+//Turn a specific way.
 void turn() {
 
 }
 
+
+//Use a turn to go somewhere.
 void go() {
 
 }
 
+
+//Use a turn to swing an object at something.
 void swing() {
 
 }
 
+
+//Use a turn to observe the behavior of something.
 void observe() {
 
 }
 
+
+//Use a turn to use an object.
 void use() {
 
 }
 
+
+//Read and display a text from somewhere in the world.
 void read() {
 
 }
 
+
+//End the game.
 void end() {
 
 }
 
+
+//Display your inventory.
 void inv() {
 
 }
 
+
+//Use a turn to grab an object.
 void grab() {
 
 }
 
+
+//Skip a turn.
 void skip() {
 
 }
 
+
+//Display a list of commands.
 void help() {
 	std::cout << "\nCommands: describe, turn, go, swing, observe, use, read, end, inv, grab, skip, and help \n";
 }
 
+
+//Prompt input.
 void commandInput() {
 	std::cout << "\n";
 
@@ -282,14 +315,20 @@ void commandInput() {
 
 }
 
+
+//Turn on a specific bit of a flags variable.
 void bitOn(uint8_t bit, uint8_t roomNum) {
 	room[roomNum].flags  |= (1U << bit);
 }
 
+
+//Initialize random number generation.
 void initRand() {
 	srand(static_cast<unsigned int>(time(nullptr)));
 }
 
+
+//Generate rooms on the current floor.
 void generate() {
 
 	uint8_t min = 0;
@@ -366,6 +405,8 @@ void generate() {
 	//End Generation//
 }
 
+
+//Display two binary flag variables.
 void displayBinary(uint8_t id) {
 	for (int i = 15; i >= 0; --i) {
 		std::cout << ((room[id].flags >> i) & 1);
@@ -378,10 +419,14 @@ void displayBinary(uint8_t id) {
 	}
 }
 
+
+//Convert room flags into what you see.
 void roomRead() {
 
 }
 
+
+//Create a room.
 void roomCreate(uint8_t id) {
 	uint8_t min = 0;
 	uint8_t max = 0;
