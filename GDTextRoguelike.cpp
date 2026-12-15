@@ -157,6 +157,8 @@ struct Rooms {
 	uint8_t variation;
 	//0,1,2,3,4 : Single Char state machine.
 	//5,6,7 : TBD
+	
+	std::list<std::string> contents = {};
 };
 
 
@@ -420,6 +422,7 @@ void generate() {
 		carry = randomNum & 0x1F;
 
 		room[i].variation |= (carry << 0);
+		
 	}
 	//End Generation//
 }
@@ -429,18 +432,121 @@ void generate() {
 void displayBinary(uint8_t id) {
 	for (int i = 15; i >= 0; --i) {
 		std::cout << ((room[id].flags >> i) & 1);
+		
 	}
 
 	std::cout << '\n';
 
 	for (int i = 7; i >= 0; --i) {
 		std::cout << ((room[id].variation >> i) & 1);
+		
 	}
+	
 }
 
 
 //Convert room flags into what you see.
 void roomRead() {
+
+    for(int i = 0; i < 64; i++){
+        std::list<std::string> buffer = {};
+        
+        if(room[i].variation > 10){
+            if(room[i].variation > 20){
+                if(room[i].variation == 25){
+                    buffer.push_back(); //room25
+                    
+                } else if(room[i].variation == 21){
+                    buffer.push_back(); //room21
+                    
+                } else if(room[i].variation == 24){
+                    buffer.push_back(); //room21
+                    
+                } else if(room[i].variation == 22){
+                    buffer.push_back(); //room22
+                    
+                } else{
+                    buffer.push_back(); //room 23
+                }
+                
+            } else if(room[i].variation > 15){
+                if(room[i].variation == 20){
+                    buffer.push_back(); //room20
+                    
+                } else if(room[i].variation == 16){
+                    buffer.push_back(); //room16
+                    
+                } else if(room[i].variation == 19){
+                    buffer.push_back(); //room19
+                    
+                } else if(room[i].variation == 17){
+                    buffer.push_back(); //room17
+                } else{
+                    buffer.push_back(); //room18
+                }
+                
+            } else if(room[i].variation < 15){
+                if(room[i].variation == 11){
+                    buffer.push_back(); //room11
+                    
+                } else if(room[i].variation == 14){
+                    buffer.push_back(); //room14
+                } else if(room[i].variation == 12){
+                    buffer.push_back(); //room12
+                } else{
+                    buffer.push_back(); //room13
+                }
+                
+            } else if(room[i].variation == 15){
+                buffer.push_back(); //room15
+                
+            }
+            
+        } else if(room[i].variation > 5){
+            if(room[i].variation == 10){
+                buffer.push_back(); //room10
+                
+            } else if(room[i].variation == 6){
+                buffer.push_back(); //room6
+                
+            } else if(room[i].variation == 9){
+                buffer.push_back(); //room9
+                
+            } else if(room[i].variation == 7){
+                buffer.push_back(); //room7
+                
+            } else{
+                buffer.push_back(); //room8
+                
+            }
+            
+        } else if(room[i].variation > 1){
+            if(room[i].variation == 2){
+                buffer.push_back(); //room2
+                
+            } else if(room[i].variation == 4){
+                buffer.push_back(); //room4
+                
+            } else if(room[i].variation == 5){
+                buffer.push_back(); //room5
+                
+            } else{
+                buffer.push_back(); //room3
+                
+            }
+            
+        } else if(room[i].variation == 0){
+            buffer.push_back(); //room0
+            
+        } else{
+            buffer.push_back("Spine", "Frowning Buddha"); //room1
+            
+        } 
+        //check flags and populate.
+        
+        room[i].contents = buffer;
+        
+    }
 
 }
 
