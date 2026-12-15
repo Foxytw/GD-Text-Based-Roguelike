@@ -171,7 +171,7 @@ struct Character {
 	uint8_t traits;
 };
 
-std::list<std::string> itemList = {"Bloody Rag", "Stone", "Rusted Shortsword", "Bloody Glass Shard", "Molded Bread", "Stale Ale", "Rope", "Steel Longsword", "Worn Mace", "Hatchet", "Glass of Wine", "Rondel Dagger", "Spine", "Empty Tankard", "Silver Ring", "Faded Book", "Smiling Buddha", "Frowning Buddha", "Sharp Stick", "Silver Coin", "Gold Coin", "Broken Shortsword", "Arm", "Leg", "Hand", "Heart", "Right Lung", "Left Lung", "Stomach", "Brain", "Right Eye", "Left Eye", "Head"};
+std::list<std::string> itemList = {"Bloody Rag", "Stone", "Rusted Shortsword", "Bloody Glass Shard", "Molded Bread", "Stale Ale", "Rope". "Steel Longsword", "Worn Mace", "Hatchet", "Glass of Wine", "Rondel Dagger", "Spine", "Empty Tankard", "Silver Ring", "Faded Book", "Smiling Buddha", "Frowning Buddha", "Sharp Stick", "Silver Coin", "Gold Coin", "Broken Shortsword", "Arm", "Leg", "Hand", "Heart", "Right Lung", "Left Lung", "Stomach", "Brain", "Right Eye", "Left Eye", "Head"};
 
 std::list<std::string> enemyList = {"Poltergeist", "Headless Man", "Dessicated Corpse", "Crazed Man", "Ghoul", "Manic Surgeon", "BackChar", "Starving Man"};
 
@@ -454,92 +454,92 @@ void roomRead() {
         if(room[i].variation > 10){
             if(room[i].variation > 20){
                 if(room[i].variation == 25){
-                    buffer.push_back("placeholder"); //room25
+                    buffer.push_back(); //room25
                     
                 } else if(room[i].variation == 21){
-                    buffer.push_back("placeholder"); //room21
+                    buffer.push_back(); //room21
                     
                 } else if(room[i].variation == 24){
-                    buffer.push_back("placeholder"); //room21
+                    buffer.push_back(); //room21
                     
                 } else if(room[i].variation == 22){
-                    buffer.push_back("placeholder"); //room22
+                    buffer.push_back(); //room22
                     
                 } else{
-                    buffer.push_back("placeholder"); //room 23
+                    buffer.push_back(); //room 23
                 }
                 
             } else if(room[i].variation > 15){
                 if(room[i].variation == 20){
-                    buffer.push_back("placeholder"); //room20
+                    buffer.push_back(); //room20
                     
                 } else if(room[i].variation == 16){
-                    buffer.push_back("placeholder"); //room16
+                    buffer.push_back(); //room16
                     
                 } else if(room[i].variation == 19){
-                    buffer.push_back("placeholder"); //room19
+                    buffer.push_back(); //room19
                     
                 } else if(room[i].variation == 17){
-                    buffer.push_back("placeholder"); //room17
+                    buffer.push_back(); //room17
                 } else{
-                    buffer.push_back("placeholder"); //room18
+                    buffer.push_back(); //room18
                 }
                 
             } else if(room[i].variation < 15){
                 if(room[i].variation == 11){
-                    buffer.push_back("placeholder"); //room11
+                    buffer.push_back(); //room11
                     
                 } else if(room[i].variation == 14){
-                    buffer.push_back("placeholder"); //room14
+                    buffer.push_back(); //room14
                 } else if(room[i].variation == 12){
-                    buffer.push_back("placeholder"); //room12
+                    buffer.push_back(); //room12
                 } else{
-                    buffer.push_back("placeholder"); //room13
+                    buffer.push_back(); //room13
                 }
                 
             } else if(room[i].variation == 15){
-                buffer.push_back("placeholder"); //room15
+                buffer.push_back(); //room15
                 
             }
             
         } else if(room[i].variation > 5){
             if(room[i].variation == 10){
-                buffer.push_back("placeholder"); //room10
+                buffer.push_back(); //room10
                 
             } else if(room[i].variation == 6){
-                buffer.push_back("placeholder"); //room6
+                buffer.push_back(); //room6
                 
             } else if(room[i].variation == 9){
-                buffer.push_back("placeholder"); //room9
+                buffer.push_back(); //room9
                 
             } else if(room[i].variation == 7){
-                buffer.push_back("placeholder"); //room7
+                buffer.push_back(); //room7
                 
             } else{
-                buffer.push_back("placeholder"); //room8
+                buffer.push_back(); //room8
                 
             }
             
         } else if(room[i].variation > 1){
             if(room[i].variation == 2){
-                buffer.push_back("placeholder"); //room2
+                buffer.push_back(); //room2
                 
             } else if(room[i].variation == 4){
-                buffer.push_back("placeholder"); //room4
+                buffer.push_back(); //room4
                 
             } else if(room[i].variation == 5){
-                buffer.push_back("placeholder"); //room5
+                buffer.push_back(); //room5
                 
             } else{
-                buffer.push_back("placeholder"); //room3
+                buffer.push_back(); //room3
                 
             }
             
         } else if(room[i].variation == 0){
-            buffer.push_back("placeholder"); //room0
+            buffer.push_back(); //room0
             
         } else{
-            buffer.push_back("Spine"); //room1
+            buffer.push_back("Spine", "Frowning Buddha"); //room1
             
         } 
         //check flags and populate.
