@@ -141,6 +141,7 @@
 //Variables//
 
 uint8_t currentRoom = 0;
+uint32_t Turn = 0;
 
 
 //Room struct.
@@ -173,6 +174,12 @@ struct Rooms room[64];
 //End//
 
 //Functions//
+
+
+//Advance turn.
+void nextTurn(){
+    Turn+=1;
+}
 
 
 //Convert string to lowercase string.
@@ -214,24 +221,28 @@ void turn() {
 
 //Use a turn to go somewhere.
 void go() {
-
+    nextTurn();
+    
 }
 
 
 //Use a turn to swing an object at something.
 void swing() {
-
+    nextTurn();
+    
 }
 
 
 //Use a turn to observe the behavior of something.
 void observe() {
+    nextTurn();
 
 }
 
 
 //Use a turn to use an object.
 void use() {
+    nextTurn();
 
 }
 
@@ -262,6 +273,7 @@ void grab() {
 
 //Skip a turn.
 void skip() {
+    nextTurn();
 
 }
 
