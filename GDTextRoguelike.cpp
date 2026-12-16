@@ -539,71 +539,71 @@ void roomRead() {
         if(room[i].variation > 10){
             if(room[i].variation > 20){
                 if(room[i].variation == 25){
-                    buffer.push_back("placeholder"); //room25
+                    buffer.push_back("placeholder"); //room25 - Good Ending Stairs
                     room[i].lightLevel = 150;
                     
                 } else if(room[i].variation == 21){
-                    buffer.push_back("placeholder"); //room21
+                    buffer.push_back("placeholder"); //room21 - Imitation
                     room[i].lightLevel = 100;
                     
                 } else if(room[i].variation == 24){
-                    buffer.push_back("placeholder"); //room21
+                    buffer.push_back("placeholder"); //room24 - Reshuffle
                     room[i].lightLevel = 128;
                     
                 } else if(room[i].variation == 22){
-                    buffer.push_back("placeholder"); //room22
+                    buffer.push_back("placeholder"); //room22 - Free Items
                     room[i].lightLevel = 160;
                     
                 } else{
-                    buffer.push_back("placeholder"); //room 23
+                    buffer.push_back("placeholder"); //room 23 - Manic Surgeon
                     room[i].lightLevel = 80;
                     
                 }
                 
             } else if(room[i].variation > 15){
                 if(room[i].variation == 20){
-                    buffer.push_back("placeholder"); //room20
+                    buffer.push_back("placeholder"); //room20 - Blood Dripping from Ceiling
                     room[i].lightLevel = 80;
                     
                 } else if(room[i].variation == 16){
-                    buffer.push_back("placeholder"); //room16
+                    buffer.push_back("placeholder"); //room16 - Staircase (down)
                     room[i].lightLevel = 60;
                     
                 } else if(room[i].variation == 19){
-                    buffer.push_back("placeholder"); //room19
+                    buffer.push_back("placeholder"); //room19 - Barracks
                     room[i].lightLevel = 100;
                     
                 } else if(room[i].variation == 17){
-                    buffer.push_back("placeholder"); //room17
+                    buffer.push_back("placeholder"); //room17 - Rope Hanging Down Pitshaft; No Rain
                     room[i].lightLevel = 160;
                     
                 } else{
-                    buffer.push_back("placeholder"); //room18
+                    buffer.push_back("placeholder"); //room18 - Instant Death
                     room[i].lightLevel = 0;
                     
                 }
                 
             } else if(room[i].variation < 15){
                 if(room[i].variation == 11){
-                    buffer.push_back("placeholder"); //room11
+                    buffer.push_back("placeholder"); //room11 - Centered Glass of Wine
                     room[i].lightLevel = 90;
                     
                 } else if(room[i].variation == 14){
-                    buffer.push_back("placeholder"); //room14
+                    buffer.push_back("placeholder"); //room14 - Mirror Wall
                     room[i].lightLevel = 130;
                     
                 } else if(room[i].variation == 12){
-                    buffer.push_back("placeholder"); //room12
+                    buffer.push_back("placeholder"); //room12 - Looping Room
                     room[i].lightLevel = 150;
                     
                 } else{
-                    buffer.push_back("placeholder"); //room13
+                    buffer.push_back("placeholder"); //room13 - Fortune Teller
                     room[i].lightLevel = 90;
                     
                 }
                 
             } else if(room[i].variation == 15){
-                buffer.push_back("placeholder"); //room15
+                buffer.push_back("placeholder"); //room15 - Mass Grave
                 room[i].lightLevel = 30;
                 
                 
@@ -611,52 +611,52 @@ void roomRead() {
             
         } else if(room[i].variation > 5){
             if(room[i].variation == 10){
-                buffer.push_back("placeholder"); //room10
+                buffer.push_back("placeholder"); //room10 - Crazed Man
                 room[i].lightLevel = 80;
                 
             } else if(room[i].variation == 6){
-                buffer.push_back("placeholder"); //room6
+                buffer.push_back("placeholder"); //room6 - Hanging Man
                 room[i].lightLevel = 30;
                 
             } else if(room[i].variation == 9){
-                buffer.push_back("placeholder"); //room9
+                buffer.push_back("placeholder"); //room9 - Pit Shaft; Raining
                 room[i].lightLevel = 90;
                 
             } else if(room[i].variation == 7){
-                buffer.push_back("placeholder"); //room7
+                buffer.push_back("placeholder"); //room7 - Man Being Eaten
                 room[i].lightLevel = 20;
                 
             } else{
-                buffer.push_back("placeholder"); //room8
+                buffer.push_back("placeholder"); //room8 - Boss Room
                 room[i].lightLevel = 80;
                 
             }
             
         } else if(room[i].variation > 1){
             if(room[i].variation == 2){
-                buffer.push_back("placeholder"); //room2
+                buffer.push_back("placeholder"); //room2 - Armory
                 room[i].lightLevel = 40;
                 
             } else if(room[i].variation == 4){
-                buffer.push_back("placeholder"); //room4
+                buffer.push_back("placeholder"); //room4 - Dormitory
                 room[i].lightLevel = 40;
                 
             } else if(room[i].variation == 5){
-                buffer.push_back("placeholder"); //room5
+                buffer.push_back("placeholder"); //room5 - Hole in Floor
                 room[i].lightLevel = 20;
                 
             } else{
-                buffer.push_back("placeholder"); //room3
+                buffer.push_back("placeholder"); //room3 - Pantry
                 room[i].lightLevel = 40;
                 
             }
             
         } else if(room[i].variation == 0){
-            buffer.push_back("placeholder"); //room0
+            buffer.push_back("placeholder"); //room0 - Starting Room
             room[i].lightLevel = 140;
             
         } else{
-            buffer.push_back("Spine"); //room1
+            buffer.push_back("Spine"); //room1 - Dungeon
             room[i].lightLevel = 10;
             
         } 
