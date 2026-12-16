@@ -161,6 +161,11 @@ struct Rooms {
 	//0,1,2,3,4 : Single Char state machine.
 	//5,6,7 : TBD
 	
+	uint8_t lightLevel;
+	//256 = Blinding
+	//128 = Normally lit
+    //0 = Pitch darkness
+    	
 	std::list<std::string> contents = {};
 };
 
@@ -535,91 +540,124 @@ void roomRead() {
             if(room[i].variation > 20){
                 if(room[i].variation == 25){
                     buffer.push_back("placeholder"); //room25
+                    room[i].lightLevel = 150;
                     
                 } else if(room[i].variation == 21){
                     buffer.push_back("placeholder"); //room21
+                    room[i].lightLevel = 100;
                     
                 } else if(room[i].variation == 24){
                     buffer.push_back("placeholder"); //room21
+                    room[i].lightLevel = 128;
                     
                 } else if(room[i].variation == 22){
                     buffer.push_back("placeholder"); //room22
+                    room[i].lightLevel = 160;
                     
                 } else{
                     buffer.push_back("placeholder"); //room 23
+                    room[i].lightLevel = 80;
+                    
                 }
                 
             } else if(room[i].variation > 15){
                 if(room[i].variation == 20){
                     buffer.push_back("placeholder"); //room20
+                    room[i].lightLevel = 80;
                     
                 } else if(room[i].variation == 16){
                     buffer.push_back("placeholder"); //room16
+                    room[i].lightLevel = 60;
                     
                 } else if(room[i].variation == 19){
                     buffer.push_back("placeholder"); //room19
+                    room[i].lightLevel = 100;
                     
                 } else if(room[i].variation == 17){
                     buffer.push_back("placeholder"); //room17
+                    room[i].lightLevel = 160;
+                    
                 } else{
                     buffer.push_back("placeholder"); //room18
+                    room[i].lightLevel = 0;
+                    
                 }
                 
             } else if(room[i].variation < 15){
                 if(room[i].variation == 11){
                     buffer.push_back("placeholder"); //room11
+                    room[i].lightLevel = 90;
                     
                 } else if(room[i].variation == 14){
                     buffer.push_back("placeholder"); //room14
+                    room[i].lightLevel = 130;
+                    
                 } else if(room[i].variation == 12){
                     buffer.push_back("placeholder"); //room12
+                    room[i].lightLevel = 150;
+                    
                 } else{
                     buffer.push_back("placeholder"); //room13
+                    room[i].lightLevel = 90;
+                    
                 }
                 
             } else if(room[i].variation == 15){
                 buffer.push_back("placeholder"); //room15
+                room[i].lightLevel = 30;
+                
                 
             }
             
         } else if(room[i].variation > 5){
             if(room[i].variation == 10){
                 buffer.push_back("placeholder"); //room10
+                room[i].lightLevel = 80;
                 
             } else if(room[i].variation == 6){
                 buffer.push_back("placeholder"); //room6
+                room[i].lightLevel = 30;
                 
             } else if(room[i].variation == 9){
                 buffer.push_back("placeholder"); //room9
+                room[i].lightLevel = 90;
                 
             } else if(room[i].variation == 7){
                 buffer.push_back("placeholder"); //room7
+                room[i].lightLevel = 20;
                 
             } else{
                 buffer.push_back("placeholder"); //room8
+                room[i].lightLevel = 80;
                 
             }
             
         } else if(room[i].variation > 1){
             if(room[i].variation == 2){
                 buffer.push_back("placeholder"); //room2
+                room[i].lightLevel = 40;
                 
             } else if(room[i].variation == 4){
                 buffer.push_back("placeholder"); //room4
+                room[i].lightLevel = 40;
                 
             } else if(room[i].variation == 5){
                 buffer.push_back("placeholder"); //room5
+                room[i].lightLevel = 20;
                 
             } else{
                 buffer.push_back("placeholder"); //room3
+                room[i].lightLevel = 40;
                 
             }
             
         } else if(room[i].variation == 0){
             buffer.push_back("placeholder"); //room0
+            room[i].lightLevel = 140;
             
         } else{
             buffer.push_back("Spine"); //room1
+            room[i].lightLevel = 10;
             
         } 
         
