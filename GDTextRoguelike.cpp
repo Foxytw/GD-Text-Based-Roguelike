@@ -551,7 +551,9 @@ void roomRead() {
                     room[i].lightLevel = 128;
                     
                 } else if(room[i].variation == 22){
-                    buffer.push_back("placeholder"); //room22 - Free Items
+                    buffer.push_back("Gold Coin"); //room22 - Free Items
+                    buffer.push_back("Silver Coin");
+                    buffer.push_back("Silver Ring");
                     room[i].lightLevel = 160;
                     
                 } else{
@@ -574,7 +576,7 @@ void roomRead() {
                     room[i].lightLevel = 100;
                     
                 } else if(room[i].variation == 17){
-                    buffer.push_back("placeholder"); //room17 - Rope Hanging Down Pitshaft; No Rain
+                    buffer.push_back("Rope"); //room17 - Rope Hanging Down Pitshaft; No Rain
                     room[i].lightLevel = 160;
                     
                 } else{
@@ -585,7 +587,7 @@ void roomRead() {
                 
             } else if(room[i].variation < 15){
                 if(room[i].variation == 11){
-                    buffer.push_back("placeholder"); //room11 - Centered Glass of Wine
+                    buffer.push_back("Glass of Wine"); //room11 - Centered Glass of Wine
                     room[i].lightLevel = 90;
                     
                 } else if(room[i].variation == 14){
@@ -623,7 +625,8 @@ void roomRead() {
                 room[i].lightLevel = 90;
                 
             } else if(room[i].variation == 7){
-                buffer.push_back("placeholder"); //room7 - Man Being Eaten
+                buffer.push_back("Arm"); //room7 - Man Being Eaten
+                buffer.push_back("Leg");
                 room[i].lightLevel = 20;
                 
             } else{
@@ -634,7 +637,9 @@ void roomRead() {
             
         } else if(room[i].variation > 1){
             if(room[i].variation == 2){
-                buffer.push_back("placeholder"); //room2 - Armory
+                buffer.push_back("Broken Shortsword"); //room2 - Armory
+                buffer.push_back("Steel Longsword");
+                buffer.push_back("Worn Mace");
                 room[i].lightLevel = 40;
                 
             } else if(room[i].variation == 4){
@@ -646,7 +651,10 @@ void roomRead() {
                 room[i].lightLevel = 20;
                 
             } else{
-                buffer.push_back("placeholder"); //room3 - Pantry
+                buffer.push_back("Molded Bread"); //room3 - Pantry
+                buffer.push_back("Empty Tankard");
+                buffer.push_back("Empty Tankard");
+                buffer.push_back("Stale Ale");
                 room[i].lightLevel = 40;
                 
             }
