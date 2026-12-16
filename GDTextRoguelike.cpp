@@ -135,6 +135,7 @@
 #include <ctime>
 #include <list>
 #include <string>
+#include <boost/algorithm/string/join.hpp>
 
 //End//
 
@@ -142,6 +143,8 @@
 
 uint8_t currentRoom = 0;
 uint32_t Turn = 0;
+
+uint8_t on = 1;
 
 
 //Room struct.
@@ -164,11 +167,41 @@ struct Rooms {
 
 //Character struct.
 struct Character {
-	std::list<std::string> inventory = {"Bloody Rag", "Stone"};
+	std::list<std::string> inventory = {""};
+	
+	uint8_t direction = 0;
 
 	uint8_t stats;
 
 	uint8_t traits;
+	
+	uint8_t heart = 100;
+	
+	uint8_t brain = 100;
+	
+	uint8_t leftArm = 100;
+	
+	uint8_t rightArm = 100;
+	
+	uint8_t leftLeg = 100;
+	
+	uint8_t rightLeg = 100;
+	
+	uint8_t head = 100;
+	
+	uint8_t leftLung = 100;
+	
+	uint8_t rightLung = 100;
+	
+	uint8_t leftHand = 100;
+	
+	uint8_t rightHand = 100;
+	
+	uint8_t Stomach = 100;
+	
+	uint8_t blood = 100;
+	
+	uint8_t injuries = 100;
 };
 
 std::list<std::string> itemList = {"Bloody Rag", "Stone", "Rusted Shortsword", "Bloody Glass Shard", "Molded Bread", "Stale Ale", "Rope", "Steel Longsword", "Worn Mace", "Hatchet", "Glass of Wine", "Rondel Dagger", "Spine", "Empty Tankard", "Silver Ring", "Faded Book", "Smiling Buddha", "Frowning Buddha", "Sharp Stick", "Silver Coin", "Gold Coin", "Broken Shortsword", "Arm", "Leg", "Hand", "Heart", "Right Lung", "Left Lung", "Stomach", "Brain", "Right Eye", "Left Eye", "Head"};
@@ -179,9 +212,45 @@ std::list<std::string> roomList = {"0", "1", "2", "3", "4", "5", "6", "7", "8", 
 
 struct Rooms room[64];
 
+struct Character Char[2];
+
 //End//
 
 //Functions//
+
+
+//Handle turning math.
+void turnMath(std::string direct){
+    if(Char[0].direction == 0){
+        if (direct == "right"){
+            Char[0].direction = 1;
+        } else if (direct == "left"){
+            Char[0].direction = 3;
+        } else if (direct == "around"){
+            Char[0].direction = 2;
+        }
+        
+    } else if (Char[0].direction == 3){
+        if (direct == "right"){
+            Char[0].direction = 0;
+        } else if (direct == "left"){
+            Char[0].direction = 2;
+        } else if (direct == "around"){
+            Char[0].direction = 1;
+        }
+        
+    } else if (direct == "right"){
+        Char[0].direction += 1;
+    } else if (direct == "left"){
+        Char[0].direction -= 1;
+    } else if (direct == "around"){
+        Char[0].direction -= 1;
+        turnMath("flagAro");
+    } else if (direct == "flagAro"){
+        Char[0].direction -= 1;
+    }
+    
+}
 
 
 //Advance turn.
@@ -224,7 +293,14 @@ void describe() {
 
 //Turn a specific way.
 void turn() {
-
+    draw("Turn which direction?");
+    if(pollInput() == "right"){
+        turnMath("right");
+    } else if(pollInput() == "left"){
+        turnMath("left");
+    } else if(pollInput() == "around"){
+        turnMath("around");
+    }
 }
 
 
@@ -270,7 +346,10 @@ void end() {
 
 //Display your inventory.
 void inv() {
-
+    std::string buffer1 = boost::algorithm::join(Char[0].inventory, ", ");
+    
+    draw(buffer1);
+    
 }
 
 
@@ -290,6 +369,7 @@ void skip() {
 //Display a list of commands.
 void help() {
 	std::cout << "\nCommands: describe, turn, go, swing, observe, use, read, end, inv, grab, skip, and help \n";
+	
 }
 
 
@@ -543,7 +623,7 @@ void roomRead() {
             
         } 
         
-        if(room[i].flags )
+        if(room[i].flags)
         //check flags and populate.
         
         room[i].contents = buffer;
@@ -574,6 +654,12 @@ void roomCreate(uint8_t id) {
 
 }
 
+void mainLoop(){
+    while(on == 1){
+	    commandInput();
+	}
+}
+
 
 //End////
 
@@ -582,6 +668,7 @@ int main()
 	initRand();
 	roomCreate(0);
 	displayBinary(1);
-	commandInput();
+	
+	mainLoop();
 
 }
