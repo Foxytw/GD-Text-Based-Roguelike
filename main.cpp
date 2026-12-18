@@ -135,6 +135,7 @@
 #include <ctime>
 #include <list>
 #include <string>
+#include <boost/algorithm/string/join.hpp>
 
 //End//
 
@@ -142,6 +143,8 @@
 
 uint8_t currentRoom = 0;
 uint32_t Turn = 0;
+
+uint8_t on = 1;
 
 
 //Room struct.
@@ -158,20 +161,55 @@ struct Rooms {
 	//0,1,2,3,4 : Single Char state machine.
 	//5,6,7 : TBD
 	
+	uint8_t lightLevel;
+	//256 = Blinding
+	//128 = Normally lit
+    //0 = Pitch darkness
+    	
 	std::list<std::string> contents = {};
 };
 
 
 //Character struct.
 struct Character {
-	std::list<std::string> inventory = {"Bloody Rag", "Stone"};
+	std::list<std::string> inventory = {""};
+	
+	uint8_t direction = 0;
 
 	uint8_t stats;
 
 	uint8_t traits;
+	
+	uint8_t heart = 100;
+	
+	uint8_t brain = 100;
+	
+	uint8_t leftArm = 100;
+	
+	uint8_t rightArm = 100;
+	
+	uint8_t leftLeg = 100;
+	
+	uint8_t rightLeg = 100;
+	
+	uint8_t head = 100;
+	
+	uint8_t leftLung = 100;
+	
+	uint8_t rightLung = 100;
+	
+	uint8_t leftHand = 100;
+	
+	uint8_t rightHand = 100;
+	
+	uint8_t Stomach = 100;
+	
+	uint8_t blood = 100;
+	
+	uint8_t injuries = 100;
 };
 
-std::list<std::string> itemList = {"Bloody Rag", "Stone", "Rusted Shortsword", "Bloody Glass Shard", "Molded Bread", "Stale Ale", "Rope". "Steel Longsword", "Worn Mace", "Hatchet", "Glass of Wine", "Rondel Dagger", "Spine", "Empty Tankard", "Silver Ring", "Faded Book", "Smiling Buddha", "Frowning Buddha", "Sharp Stick", "Silver Coin", "Gold Coin", "Broken Shortsword", "Arm", "Leg", "Hand", "Heart", "Right Lung", "Left Lung", "Stomach", "Brain", "Right Eye", "Left Eye", "Head"};
+std::list<std::string> itemList = {"Bloody Rag", "Stone", "Rusted Shortsword", "Bloody Glass Shard", "Molded Bread", "Stale Ale", "Rope", "Steel Longsword", "Worn Mace", "Hatchet", "Glass of Wine", "Rondel Dagger", "Spine", "Empty Tankard", "Silver Ring", "Faded Book", "Smiling Buddha", "Frowning Buddha", "Sharp Stick", "Silver Coin", "Gold Coin", "Broken Shortsword", "Arm", "Leg", "Hand", "Heart", "Right Lung", "Left Lung", "Stomach", "Brain", "Right Eye", "Left Eye", "Head"};
 
 std::list<std::string> enemyList = {"Poltergeist", "Headless Man", "Dessicated Corpse", "Crazed Man", "Ghoul", "Manic Surgeon", "BackChar", "Starving Man"};
 
@@ -179,9 +217,45 @@ std::list<std::string> roomList = {"0", "1", "2", "3", "4", "5", "6", "7", "8", 
 
 struct Rooms room[64];
 
+struct Character Char[2];
+
 //End//
 
 //Functions//
+
+
+//Handle turning math.
+void turnMath(std::string direct){
+    if(Char[0].direction == 0){
+        if (direct == "right"){
+            Char[0].direction = 1;
+        } else if (direct == "left"){
+            Char[0].direction = 3;
+        } else if (direct == "around"){
+            Char[0].direction = 2;
+        }
+        
+    } else if (Char[0].direction == 3){
+        if (direct == "right"){
+            Char[0].direction = 0;
+        } else if (direct == "left"){
+            Char[0].direction = 2;
+        } else if (direct == "around"){
+            Char[0].direction = 1;
+        }
+        
+    } else if (direct == "right"){
+        Char[0].direction += 1;
+    } else if (direct == "left"){
+        Char[0].direction -= 1;
+    } else if (direct == "around"){
+        Char[0].direction -= 1;
+        turnMath("flagAro");
+    } else if (direct == "flagAro"){
+        Char[0].direction -= 1;
+    }
+    
+}
 
 
 //Advance turn.
@@ -224,7 +298,14 @@ void describe() {
 
 //Turn a specific way.
 void turn() {
-
+    draw("Turn which direction?");
+    if(pollInput() == "right"){
+        turnMath("right");
+    } else if(pollInput() == "left"){
+        turnMath("left");
+    } else if(pollInput() == "around"){
+        turnMath("around");
+    }
 }
 
 
@@ -270,7 +351,10 @@ void end() {
 
 //Display your inventory.
 void inv() {
-
+    std::string buffer1 = boost::algorithm::join(Char[0].inventory, ", ");
+    
+    draw(buffer1);
+    
 }
 
 
@@ -290,6 +374,7 @@ void skip() {
 //Display a list of commands.
 void help() {
 	std::cout << "\nCommands: describe, turn, go, swing, observe, use, read, end, inv, grab, skip, and help \n";
+	
 }
 
 
@@ -454,94 +539,137 @@ void roomRead() {
         if(room[i].variation > 10){
             if(room[i].variation > 20){
                 if(room[i].variation == 25){
-                    buffer.push_back(); //room25
+                    buffer.push_back("placeholder"); //room25 - Good Ending Stairs
+                    room[i].lightLevel = 150;
                     
                 } else if(room[i].variation == 21){
-                    buffer.push_back(); //room21
+                    buffer.push_back("placeholder"); //room21 - Imitation
+                    room[i].lightLevel = 100;
                     
                 } else if(room[i].variation == 24){
-                    buffer.push_back(); //room21
+                    buffer.push_back("placeholder"); //room24 - Reshuffle
+                    room[i].lightLevel = 128;
                     
                 } else if(room[i].variation == 22){
-                    buffer.push_back(); //room22
+                    buffer.push_back("Gold Coin"); //room22 - Free Items
+                    buffer.push_back("Silver Coin");
+                    buffer.push_back("Silver Ring");
+                    room[i].lightLevel = 160;
                     
                 } else{
-                    buffer.push_back(); //room 23
+                    buffer.push_back("placeholder"); //room 23 - Manic Surgeon
+                    room[i].lightLevel = 80;
+                    
                 }
                 
             } else if(room[i].variation > 15){
                 if(room[i].variation == 20){
-                    buffer.push_back(); //room20
+                    buffer.push_back("placeholder"); //room20 - Blood Dripping from Ceiling
+                    room[i].lightLevel = 80;
                     
                 } else if(room[i].variation == 16){
-                    buffer.push_back(); //room16
+                    buffer.push_back("placeholder"); //room16 - Staircase (down)
+                    room[i].lightLevel = 60;
                     
                 } else if(room[i].variation == 19){
-                    buffer.push_back(); //room19
+                    buffer.push_back("placeholder"); //room19 - Barracks
+                    room[i].lightLevel = 100;
                     
                 } else if(room[i].variation == 17){
-                    buffer.push_back(); //room17
+                    buffer.push_back("Rope"); //room17 - Rope Hanging Down Pitshaft; No Rain
+                    room[i].lightLevel = 160;
+                    
                 } else{
-                    buffer.push_back(); //room18
+                    buffer.push_back("placeholder"); //room18 - Instant Death
+                    room[i].lightLevel = 0;
+                    
                 }
                 
             } else if(room[i].variation < 15){
                 if(room[i].variation == 11){
-                    buffer.push_back(); //room11
+                    buffer.push_back("Glass of Wine"); //room11 - Centered Glass of Wine
+                    room[i].lightLevel = 90;
                     
                 } else if(room[i].variation == 14){
-                    buffer.push_back(); //room14
+                    buffer.push_back("placeholder"); //room14 - Mirror Wall
+                    room[i].lightLevel = 130;
+                    
                 } else if(room[i].variation == 12){
-                    buffer.push_back(); //room12
+                    buffer.push_back("placeholder"); //room12 - Looping Room
+                    room[i].lightLevel = 150;
+                    
                 } else{
-                    buffer.push_back(); //room13
+                    buffer.push_back("placeholder"); //room13 - Fortune Teller
+                    room[i].lightLevel = 90;
+                    
                 }
                 
             } else if(room[i].variation == 15){
-                buffer.push_back(); //room15
+                buffer.push_back("placeholder"); //room15 - Mass Grave
+                room[i].lightLevel = 30;
+                
                 
             }
             
         } else if(room[i].variation > 5){
             if(room[i].variation == 10){
-                buffer.push_back(); //room10
+                buffer.push_back("Broken Sword"); //room10 - Crazed Man
+                room[i].lightLevel = 80;
                 
             } else if(room[i].variation == 6){
-                buffer.push_back(); //room6
+                buffer.push_back("Rope"); //room6 - Hanging Man
+                room[i].lightLevel = 30;
                 
             } else if(room[i].variation == 9){
-                buffer.push_back(); //room9
+                buffer.push_back("Empty Tankard"); //room9 - Pit Shaft; Raining
+                room[i].lightLevel = 90;
                 
             } else if(room[i].variation == 7){
-                buffer.push_back(); //room7
+                buffer.push_back("Arm"); //room7 - Man Being Eaten
+                buffer.push_back("Leg");
+                room[i].lightLevel = 20;
                 
             } else{
-                buffer.push_back(); //room8
+                buffer.push_back("Gold Coin"); //room8 - Boss Room
+                room[i].lightLevel = 80;
                 
             }
             
         } else if(room[i].variation > 1){
             if(room[i].variation == 2){
-                buffer.push_back(); //room2
+                buffer.push_back("Broken Shortsword"); //room2 - Armory
+                buffer.push_back("Steel Longsword");
+                buffer.push_back("Worn Mace");
+                room[i].lightLevel = 40;
                 
             } else if(room[i].variation == 4){
-                buffer.push_back(); //room4
+                buffer.push_back("Smiling Buddha"); //room4 - Dormitory
+                room[i].lightLevel = 40;
                 
             } else if(room[i].variation == 5){
-                buffer.push_back(); //room5
+                buffer.push_back("Cobweb"); //room5 - Hole in Floor
+                room[i].lightLevel = 20;
                 
             } else{
-                buffer.push_back(); //room3
+                buffer.push_back("Molded Bread"); //room3 - Pantry
+                buffer.push_back("Empty Tankard");
+                buffer.push_back("Empty Tankard");
+                buffer.push_back("Stale Ale");
+                room[i].lightLevel = 40;
                 
             }
             
         } else if(room[i].variation == 0){
-            buffer.push_back(); //room0
+            buffer.push_back("placeholder"); //room0 - Starting Room
+            room[i].lightLevel = 140;
             
         } else{
-            buffer.push_back("Spine", "Frowning Buddha"); //room1
+            buffer.push_back("Spine"); //room1 - Dungeon
+            room[i].lightLevel = 10;
             
         } 
+        
+        if(room[i].flags)
         //check flags and populate.
         
         room[i].contents = buffer;
@@ -551,7 +679,7 @@ void roomRead() {
 }
 
 
-//Create a room.
+//Create all rooms.
 void roomCreate(uint8_t id) {
 	uint8_t min = 0;
 	uint8_t max = 0;
@@ -572,6 +700,12 @@ void roomCreate(uint8_t id) {
 
 }
 
+void mainLoop(){
+    while(on == 1){
+	    commandInput();
+	}
+}
+
 
 //End////
 
@@ -580,6 +714,7 @@ int main()
 	initRand();
 	roomCreate(0);
 	displayBinary(1);
-	commandInput();
+	
+	mainLoop();
 
 }
