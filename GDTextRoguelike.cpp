@@ -613,15 +613,15 @@ void roomRead() {
             
         } else if(room[i].variation > 5){
             if(room[i].variation == 10){
-                buffer.push_back("placeholder"); //room10 - Crazed Man
+                buffer.push_back("Broken Sword"); //room10 - Crazed Man
                 room[i].lightLevel = 80;
                 
             } else if(room[i].variation == 6){
-                buffer.push_back("placeholder"); //room6 - Hanging Man
+                buffer.push_back("Rope"); //room6 - Hanging Man
                 room[i].lightLevel = 30;
                 
             } else if(room[i].variation == 9){
-                buffer.push_back("placeholder"); //room9 - Pit Shaft; Raining
+                buffer.push_back("Empty Tankard"); //room9 - Pit Shaft; Raining
                 room[i].lightLevel = 90;
                 
             } else if(room[i].variation == 7){
@@ -630,7 +630,7 @@ void roomRead() {
                 room[i].lightLevel = 20;
                 
             } else{
-                buffer.push_back("placeholder"); //room8 - Boss Room
+                buffer.push_back("Gold Coin"); //room8 - Boss Room
                 room[i].lightLevel = 80;
                 
             }
@@ -643,11 +643,11 @@ void roomRead() {
                 room[i].lightLevel = 40;
                 
             } else if(room[i].variation == 4){
-                buffer.push_back("placeholder"); //room4 - Dormitory
+                buffer.push_back("Smiling Buddha"); //room4 - Dormitory
                 room[i].lightLevel = 40;
                 
             } else if(room[i].variation == 5){
-                buffer.push_back("placeholder"); //room5 - Hole in Floor
+                buffer.push_back("Cobweb"); //room5 - Hole in Floor
                 room[i].lightLevel = 20;
                 
             } else{
